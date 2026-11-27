@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MFA Finance — Dashboard Keuangan</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--text:#172033;--muted:#8992a5;--line:#edf0f5;--green:#16a779;--red:#ef626c;--purple:#7467f0;--navy:#17213a;--shadow:0 8px 30px rgba(29,42,74,.055)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--navy);color:#fff;padding:28px 18px;display:flex;flex-direction:column;flex-shrink:0}.brand{font:700 22px 'Space Grotesk';letter-spacing:-.8px;padding:0 12px 35px}.brand span{color:#8c82ff}.nav-label{font-size:10px;letter-spacing:1.5px;color:#7f8ba5;padding:0 12px 12px}.nav{display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:11px;color:#aeb8cb;font-size:13px;margin-bottom:6px}.nav.active{background:#2c3855;color:#fff}.nav .ico{font-size:17px;width:20px;text-align:center}.side-bottom{margin-top:auto;padding:18px 12px;color:#8390aa;font-size:11px;line-height:1.7}.main{flex:1;min-width:0;padding:32px 38px 50px;max-width:1600px;margin:auto;width:100%}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;gap:15px}.eyebrow{font-size:11px;color:var(--muted);margin-bottom:5px}.top h1{font:700 25px 'Space Grotesk';margin:0;letter-spacing:-.7px}.date{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;color:#687187;font-size:12px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:20px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:21px 22px;position:relative;overflow:hidden}.stat-head{display:flex;justify-content:space-between;align-items:center;color:#7f899c;font-size:12px}.stat-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px}.stat h2{font:700 25px 'Space Grotesk';margin:16px 0 5px;letter-spacing:-.8px}.stat small{font-size:11px;color:#9aa2b1}.green{color:var(--green)}.red{color:var(--red)}.purple{color:var(--purple)}.bg-green{background:#e7f8f1}.bg-red{background:#fff0f0}.bg-purple{background:#f0efff}.content-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-bottom:20px}.panel{padding:22px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}.panel h3{font:700 15px 'Space Grotesk';margin:0}.sub{font-size:11px;color:var(--muted);margin-top:5px}.select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:#687187;font:12px 'DM Sans';outline:none}.chart-wrap{height:250px;position:relative}.lower-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#778196;font-weight:600}.field input,.field select{width:100%;border:1px solid #e8ebf1;border-radius:9px;padding:11px 12px;font:13px 'DM Sans';outline:none;background:#fff;color:var(--text)}.field input:focus,.field select:focus{border-color:#958cff;box-shadow:0 0 0 3px #7467f018}.type-switch{display:grid;grid-template-columns:1fr 1fr;background:#f2f4f8;border-radius:9px;padding:4px}.type-switch button{border:0;background:transparent;padding:9px;border-radius:7px;font:600 12px 'DM Sans';color:#8a93a5;cursor:pointer}.type-switch button.selected.income{background:#fff;color:var(--green);box-shadow:0 2px 7px #17203310}.type-switch button.selected.expense{background:#fff;color:var(--red);box-shadow:0 2px 7px #17203310}.primary{border:0;border-radius:9px;background:var(--navy);color:white;padding:12px 16px;font:600 12px 'DM Sans';cursor:pointer;transition:.2s}.primary:hover{background:#293858;transform:translateY(-1px)}.transactions{margin-top:20px}.transaction-list{display:flex;flex-direction:column}.transaction{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #f0f2f6}.transaction:last-child{border-bottom:0}.tx-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#f3f4f8;font-size:17px}.tx-info{flex:1;min-width:0}.tx-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tx-meta{font-size:10px;color:#9aa2b1;margin-top:4px}.tx-amount{font-size:12px;font-weight:700;white-space:nowrap}.delete{border:0;background:transparent;color:#b5bdc9;cursor:pointer;font-size:16px;padding:5px}.delete:hover{color:var(--red)}.empty{text-align:center;color:#a0a8b6;font-size:12px;padding:35px 5px}.legend{display:flex;gap:17px;justify-content:center;margin-top:10px;font-size:10px;color:#7f899c}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.footnote{font-size:10px;color:#a1a9b7;margin-top:15px;text-align:center}
+@media(max-width:1000px){.sidebar{width:205px}.main{padding:25px 22px}.content-grid,.lower-grid{grid-template-columns:1fr}.cards{gap:12px}}
+@media(max-width:650px){.sidebar{width:62px;padding:22px 8px}.brand{font-size:0;padding:0 8px 35px}.brand:first-letter{font-size:22px}.nav{justify-content:center;padding:13px 5px}.nav .nav-text,.nav-label,.side-bottom{display:none}.main{padding:22px 14px}.top h1{font-size:21px}.date{font-size:10px;padding:8px}.cards{grid-template-columns:1fr;gap:10px}.stat{padding:16px 18px}.stat h2{font-size:22px;margin:10px 0 3px}.panel{padding:17px}.chart-wrap{height:220px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">MFA <span>FINANCE.</span></div>
+  <div class="nav-label">MENU UTAMA</div>
+  <div class="nav active"><span class="ico">▦</span><span class="nav-text">Dashboard</span></div>
+  <div class="nav"><span class="ico">↗</span><span class="nav-text">Pemasukan & Pengeluaran</span></div>
+  <div class="nav"><span class="ico">◷</span><span class="nav-text">Laporan Keuangan</span></div>
+  <div class="side-bottom">Kelola keuangan dengan lebih mudah.<br>© 2026 MFA Finance</div>
+</aside>
+<main class="main">
+  <header class="top">
+    <div><div class="eyebrow">RINGKASAN KEUANGAN</div><h1>Dashboard</h1></div>
+    <div class="date" id="today"></div>
+  </header>
+  <section class="cards">
+    <div class="card stat"><div class="stat-head">Total Saldo <span class="stat-icon bg-purple">▣</span></div><h2 id="balance">Rp0</h2><small>Saldo dari seluruh transaksi</small></div>
+    <div class="card stat"><div class="stat-head">Total Pemasukan <span class="stat-icon bg-green">↙</span></div><h2 class="green" id="income">Rp0</h2><small>Akumulasi uang masuk</small></div>
+    <div class="card stat"><div class="stat-head">Total Pengeluaran <span class="stat-icon bg-red">↗</span></div><h2 class="red" id="expense">Rp0</h2><small>Akumulasi uang keluar</small></div>
+  </section>
+  <section class="content-grid">
+    <div class="panel">
+      <div class="panel-head"><div><h3>Arus Kas Bulanan</h3><div class="sub">Perbandingan pemasukan dan pengeluaran</div></div><select class="select" id="yearFilter"></select></div>
+      <div class="chart-wrap"><canvas id="flowChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h3>Komposisi Keuangan</h3><div class="sub">Pemasukan dibanding pengeluaran</div></div></div>
+      <div class="chart-wrap"><canvas id="donutChart"></canvas></div>
+      <div class="legend"><span><i class="dot" style="background:#16a779"></i>Pemasukan</span><span><i class="dot" style="background:#ef626c"></i>Pengeluaran</span></div>
+    </div>
+  </section>
+  <section class="lower-grid">
+    <div class="panel">
+      <div class="panel-head"><div><h3>Tambah Transaksi</h3><div class="sub">Catat uang masuk atau keluar</div></div></div>
+      <form id="transactionForm">
+        <div class="field full" style="margin-bottom:13px"><label>JENIS TRANSAKSI</label><div class="type-switch"><button type="button" class="selected income" data-type="income">＋ Pemasukan</button><button type="button" data-type="expense">－ Pengeluaran</button></div></div>
+        <div class="form-grid">
+          <div class="field"><label>NAMA TRANSAKSI</label><input id="name" placeholder="Contoh: Gaji bulanan" required maxlength="60"></div>
+          <div class="field"><label>NOMINAL (RP)</label><input id="amount" type="number" min="1" step="1" placeholder="Contoh: 250000" required></div>
+          <div class="field"><label>KATEGORI</label><select id="category"><option>Gaji</option><option>Bonus</option><option>Penjualan</option><option>Investasi</option><option>Makanan</option><option>Transportasi</option><option>Belanja</option><option>Tagihan</option><option>Hiburan</option><option>Lainnya</option></select></div>
+          <div class="field"><label>TANGGAL</label><input id="date" type="date" required></div>
+          <div class="field full"><button class="primary" type="submit">＋ Simpan Transaksi</button></div>
+        </div>
+      </form>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h3>Transaksi Terbaru</h3><div class="sub">Aktivitas keuangan terakhir</div></div><select class="select" id="monthFilter"><option value="all">Semua bulan</option></select></div>
+      <div class="transaction-list" id="transactionList"><div class="empty">Belum ada transaksi. Tambahkan transaksi pertamamu.</div></div>
+    </div>
+  </section>
+  <div class="footnote">Data tersimpan otomatis di browser perangkat ini.</div>
+</main>
+</div>
+<script>
+const KEY='mfa_finance_transactions_v1';
+let transactions=JSON.parse(localStorage.getItem(KEY)||'[]');
+let currentType='income',flowChart,donutChart;
+const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+const el=id=>document.getElementById(id);
+const now=new Date(),todayStr=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
+el('today').textContent=now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+el('date').value=todayStr(now);
+document.querySelectorAll('.type-switch button').forEach(btn=>btn.addEventListener('click',()=>{currentType=btn.dataset.type;document.querySelectorAll('.type-switch button').forEach(b=>b.className='');btn.classList.add('selected',currentType);}));
+function save(){localStorage.setItem(KEY,JSON.stringify(transactions));render();}
+function total(type,list=transactions){return list.filter(t=>t.type===type).reduce((s,t)=>s+t.amount,0);}
+function render(){
+ const inc=total('income'),out=total('expense');
+ el('balance').textContent=rupiah(inc-out);el('income').textContent=rupiah(inc);el('expense').textContent=rupiah(out);
+ renderList();renderCharts();
+}
+function renderList(){
+ const filter=el('monthFilter').value;
+ const list=[...transactions].filter(t=>filter==='all'||t.date.slice(0,7)===filter).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+ el('transactionList').innerHTML=list.length?list.map(t=>`<div class="transaction"><div class="tx-icon">${t.type==='income'?'↙':'↗'}</div><div class="tx-info"><div class="tx-name">${escapeHTML(t.name)}</div><div class="tx-meta">${escapeHTML(t.category)} · ${new Date(t.date+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}</div></div><div class="tx-amount ${t.type==='income'?'green':'red'}">${t.type==='income'?'+':'−'}${rupiah(t.amount)}</div><button class="delete" title="Hapus transaksi" onclick="removeTransaction(${t.id})">×</button></div>`).join(''):'<div class="empty">Tidak ada transaksi pada periode ini.</div>';
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderCharts(){
+ const year=Number(el('yearFilter').value||now.getFullYear());
+ const inc=Array(12).fill(0),out=Array(12).fill(0);
+ transactions.forEach(t=>{const d=new Date(t.date+'T00:00:00');if(d.getFullYear()===year)(t.type==='income'?inc:out)[d.getMonth()]+=t.amount;});
+ const common={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>rupiah(c.raw)}}}};
+ if(flowChart)flowChart.destroy();
+ flowChart=new Chart(el('flowChart'),{type:'bar',data:{labels:['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],datasets:[{label:'Pemasukan',data:inc,backgroundColor:'#16a779',borderRadius:5,barThickness:12},{label:'Pengeluaran',data:out,backgroundColor:'#ef626c',borderRadius:5,barThickness:12}]},options:{...common,scales:{x:{grid:{display:false},ticks:{color:'#98a1b2',font:{size:10}}},y:{beginAtZero:true,grid:{color:'#f0f2f6'},ticks:{color:'#98a1b2',font:{size:9},callback:v=>v>=1000000?(v/1000000)+'jt':v>=1000?(v/1000)+'rb':v}}}}});
+ if(donutChart)donutChart.destroy();
+ const has=inc.reduce((a,b)=>a+b,0)+out.reduce((a,b)=>a+b,0)>0;
+ donutChart=new Chart(el('donutChart'),{type:'doughnut',data:{labels:['Pemasukan','Pengeluaran'],datasets:[{data:has?[total('income'),total('expense')]:[1],backgroundColor:has?['#16a779','#ef626c']:['#e8ebf1'],borderWidth:0,hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:'72%',plugins:{legend:{display:false},tooltip:{enabled:has,callbacks:{label:c=>c.label+': '+rupiah(c.raw)}}}}});
+}
+function populateFilters(){
+ const years=[...new Set([now.getFullYear(),...transactions.map(t=>Number(t.date.slice(0,4)))])].sort((a,b)=>b-a);
+ const oldYear=el('yearFilter').value;el('yearFilter').innerHTML=years.map(y=>`<option value="${y}">${y}</option>`).join('');if(years.includes(Number(oldYear)))el('yearFilter').value=oldYear;
+ const months=[...new Set(transactions.map(t=>t.date.slice(0,7)))].sort().reverse();const old=el('monthFilter').value;
+ el('monthFilter').innerHTML='<option value="all">Semua bulan</option>'+months.map(m=>`<option value="${m}">${new Date(m+'-01T00:00:00').toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</option>`).join('');if(months.includes(old))el('monthFilter').value=old;
+}
+el('transactionForm').addEventListener('submit',e=>{
+ e.preventDefault();const name=el('name').value.trim(),amount=Number(el('amount').value),date=el('date').value;
+ if(!name||!Number.isFinite(amount)||amount<=0||!date)return;
+ transactions.push({id:Date.now(),name,amount,type:currentType,category:el('category').value,date});
+ el('transactionForm').reset();el('date').value=todayStr(new Date());save();
+});
+function removeTransaction(id){if(confirm('Hapus transaksi ini?')){transactions=transactions.filter(t=>t.id!==id);save();}}
+el('yearFilter').addEventListener('change',renderCharts);
+el('monthFilter').addEventListener('change',renderList);
+const originalRender=render;
+render=function(){populateFilters();originalRender();};
+render();
+</script>
+</body>
+</html>
